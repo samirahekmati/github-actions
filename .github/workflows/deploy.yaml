@@ -1,0 +1,34 @@
+name: deploy exercise 1
+on: push
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get code
+        uses: actions/checkout@v5
+      - name: install dependencies
+        run: npm ci
+      - name: run lint
+        run: npm run lint
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: get code
+       uses: actions/checkout@v5
+      - name: install dependencies
+       run: npm ci
+      - name: run test
+       run: npm run test
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: get code
+         uses: actions/checkout@v5
+      - name: instal dependencies
+        run: npm ci
+      - name: build the app
+        run: npm run build
+      - name: deploy
+        run: echo "deploying"      
