@@ -1,4 +1,4 @@
-name: deploy exercise 1
+name: deploy exercise for sequesntial jobs
 on: push
 
 jobs:

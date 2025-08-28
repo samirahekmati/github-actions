@@ -1,0 +1,19 @@
+name: deploy exercise for parallel jobs
+on: push
+jobs:
+  deploy:
+    runs-on: ubunto-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v5
+      - name: install dependencies
+       run: npm ci
+      - name: run lint
+       run: npm run lint
+      - name: run test
+       run: npm run test
+      - name: build code
+       run: npm run build
+      - name: deploy
+       run: echo "deploying"
+       
